@@ -16,18 +16,18 @@ jobs:
             - name: check docker image
               run: docker images
             
-            #- name: Configure AWS credentials
-            #  uses: aws-actions/configure-aws-credentials@v4
-            #  with:
-            #    aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY }}
-            #    aws-secret-access-key: ${{ secrets.AWS_SECRET_KEY }}
-            #    aws-region: ap-south-1
-            #    
-            #- name: push docker image to ECR
-            #  run: |
-            #    aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 456769503748.dkr.ecr.ap-south-1.amazonaws.com/myntra
-            #    docker tag my-myntra:latest 456769503748.dkr.ecr.ap-south-1.amazonaws.com/myntra:latest
-            #    docker push 456769503748.dkr.ecr.ap-south-1.amazonaws.com/myntra:latest
+            - name: Configure AWS credentials
+              uses: aws-actions/configure-aws-credentials@v4
+              with:
+                aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+                aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+                aws-region: ap-south-1
+                
+            - name: push docker image to ECR
+              run: |
+                aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 456769503748.dkr.ecr.ap-south-1.amazonaws.com/myntra
+                docker tag my-myntra:latest 456769503748.dkr.ecr.ap-south-1.amazonaws.com/myntra:latest
+                docker push 456769503748.dkr.ecr.ap-south-1.amazonaws.com/myntra:latest
 
             #- name: connect to kubernetes cluster
             #  run: |
